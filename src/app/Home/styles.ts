@@ -3,12 +3,13 @@ import { StyleSheet } from "react-native";
 export default StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#708090",
+    backgroundColor: "#FA8072",
     paddingTop: 40,
   },
   title: {
-    fontSize: 24,
+    fontSize: 30,
     fontWeight: "bold",
     marginLeft: 10,
+    marginBottom: 25
   },
 });

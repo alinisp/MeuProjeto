@@ -11,6 +11,7 @@ export default StyleSheet.create({
     color: "white",
     borderRadius: 8,
     paddingHorizontal: 10,
+    height: 50
   },
   button: {
     backgroundColor: "black",

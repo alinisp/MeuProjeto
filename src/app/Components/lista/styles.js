@@ -5,8 +5,9 @@ export default StyleSheet.create({
     margin: 10,
     borderWidth: 1,
     borderColor: "black",
-    borderRadius: 10,
+    borderRadius: 15,
     paddingVertical: 8,
+    height: 722,
   },
   item: {
     flexDirection: "row",
@@ -21,7 +22,7 @@ export default StyleSheet.create({
   },
   separator: {
     height: 1,
-    backgroundColor: "#ccc",
+    backgroundColor: "#000",
     marginHorizontal: 10,
   },
 });

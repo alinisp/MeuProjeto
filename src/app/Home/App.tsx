@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text } from "react-native";
-import InputProduct from ".../Components/input/input.js";
-import ShoppingList from ".../Components/lista/listadeCompras";
+import InputProduct from "../Components/input/input.js";
+import ShoppingList from "../Components/lista/listadeCompras.js";
 import styles from "./styles";
 
 export default function App() {
