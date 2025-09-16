@@ -1,37 +1,56 @@
-import React, { useState } from "react";
-import { View, Text, Button} from "react-native";
+import { useState } from "react";
+import {  ScrollView, StyleSheet, View, Text, TextInput } from "react-native";
+import { Input } from '../Components/input/input.js';
+// import { Itens } from '../Components/Itens';
 import InputProduct from "../Components/input/input.js";
 import ShoppingList from "../Components/lista/listadeCompras.js";
-import styles from "./styles";
+import  styles  from "./styles";
 
-export default function App() {
-  const [count, setCount] = useState(0);
-  const [counTen, setCountTen] = useState(10);
-  const [countHund, setCountHund] = useState(100);
+export default function App(){
+  const [list, setList] = useState<string[]>([])
+  const [listName, setListName] = useState('')
 
-  function handleClick(){
-    console.log("Bot]ao foi clicado");
-    setCount(val => val+1);
-    setCountTen(val => val+10);
-    setCountHund(val => val+100);
-
+  function handleAdd(){
+    setList(prevState => [...prevState, listName])
+    setListName('')
   }
-  // const [items, setItems] = useState<string[]>(["Maçã", "Banana", "Melancia"]);
 
-  // const addItem = (item: string) => {
-  //   setItems((prev) => [...prev, item]);
-  // };
-
-  return (
+  return(
     <View style={styles.container}>
-      <Text>Teste de netState</Text>
-      <Button onPress={handleClick} title="Click aqui"></Button>
-      <Text>Contador 1: {count}</Text>
-      <Text>Contador 10: {counTen}</Text>
-      <Text>Contador 100: {countHund}</Text>
-      {/* <Text style={styles.title}>Lista de Compras</Text>
-      <InputProduct onAdd={addItem} />
-      <ShoppingList items={items} /> */}
+      <Text style={styles.text}>Lista de Compras</Text>
+      <Input placeH='Digite o Produto' onChangeTExt={e => setListName(e)}
+      onPress={handleAdd}
+      value={listName}/>
+      <View style={styles.area}>
+        <ScrollView>
+          {
+            list.map(item=> (
+              <Itens
+              key={item}
+              name={item}
+              />
+            ))
+          }
+      
+        </ScrollView>
+      </View>
     </View>
-  );
+
+  )
 }
+
+// export default function App() {
+//   const [items, setItems] = useState<string[]>(["Maçã", "Banana", "Melancia"]);
+
+//   const addItem = (item: string) => {
+//     setItems((prev) => [...prev, item]);
+//   };
+
+//   return (
+//     <View style={styles.container}>
+//       <Text style={styles.title}>Lista de Compras</Text>
+//       <InputProduct onAdd={addItem} />
+//       <ShoppingList items={items} />
+//     </View>
+//   );
+// }
