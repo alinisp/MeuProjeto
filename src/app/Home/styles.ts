@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     },
     borda: {
         marginTop: 5,
-        padding: 10,
+        padding: 5,
         borderWidth: 1,
         borderColor: '#ccc',
         borderRadius: 5,
