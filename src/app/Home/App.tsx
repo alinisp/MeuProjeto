@@ -1,56 +1,73 @@
-import { useState } from "react";
-import {  ScrollView, StyleSheet, View, Text, TextInput } from "react-native";
-import { Input } from '../Components/input/input.js';
-// import { Itens } from '../Components/Itens';
-import InputProduct from "../Components/input/input.js";
-import ShoppingList from "../Components/lista/listadeCompras.js";
-import  styles  from "./styles";
+import React, { useState } from 'react';
+import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { styles } from "./styles";
 
-export default function App(){
-  const [list, setList] = useState<string[]>([])
-  const [listName, setListName] = useState('')
+export default function App() {
+    const [ownerName, setOwnerName] = useState('');
+    const [propertyType, setPropertyType] = useState('');
+    const [width, setWidth] = useState('');
+    const [length, setLength] = useState('');
+    const [landSize, setLandSize] = useState('');
 
-  function handleAdd(){
-    setList(prevState => [...prevState, listName])
-    setListName('')
-  }
+    function calculateLandSize(): void {
+        const widthNum = parseFloat(width);
+        const lengthNum = parseFloat(length);
 
-  return(
-    <View style={styles.container}>
-      <Text style={styles.text}>Lista de Compras</Text>
-      <Input placeH='Digite o Produto' onChangeTExt={e => setListName(e)}
-      onPress={handleAdd}
-      value={listName}/>
-      <View style={styles.area}>
-        <ScrollView>
-          {
-            list.map(item=> (
-              <Itens
-              key={item}
-              name={item}
-              />
-            ))
-          }
-      
-        </ScrollView>
-      </View>
-    </View>
+        if (isNaN(widthNum) || isNaN(lengthNum)) {
+            Alert.alert('Erro', 'Por favor, insira valores numéricos válidos para largura e comprimento.');
+            return;
+        }
 
-  )
+        const size = widthNum * lengthNum;
+        setLandSize(size.toFixed(2)); 
+    }
+
+    return (
+        <View style={styles.container}>
+            <Text style={styles.text}>Cadastro Imovel</Text>
+            <View style={styles.Conteudo}>
+                <View style={styles.form}>
+                    <TextInput 
+                        style={styles.input} 
+                        placeholder='Nome do Proprietário' 
+                        placeholderTextColor={'#8B8682'} 
+                        value={ownerName}
+                        onChangeText={setOwnerName}
+                    />
+                    <TextInput 
+                        style={styles.input} 
+                        placeholder='Tipo do Imóvel' 
+                        placeholderTextColor={'#8B8682'} 
+                        value={propertyType}
+                        onChangeText={setPropertyType}
+                    />
+                    <TextInput 
+                        style={styles.input} 
+                        placeholder='Largura do Terreno (m)' 
+                        placeholderTextColor={'#8B8682'} 
+                        value={width}
+                        onChangeText={setWidth}
+                        keyboardType="numeric"
+                    />
+                    <TextInput 
+                        style={styles.input} 
+                        placeholder='Comprimento do Terreno (m)' 
+                        placeholderTextColor={'#8B8682'} 
+                        value={length}
+                        onChangeText={setLength}
+                        keyboardType="numeric"
+                    />
+                    <TouchableOpacity style={styles.button} onPress={calculateLandSize}>
+                        <Text style={styles.buttonText}>CALCULAR TAMANHO</Text>
+                    </TouchableOpacity>
+                </View>
+                <ScrollView style={styles.borda}>
+                    <Text>Proprietário: {ownerName}</Text>
+                    <Text>Tipo do Imóvel: {propertyType}</Text>
+                    <Text>Tamanho do Terreno: {landSize} m²</Text>
+                </ScrollView>
+            </View>
+        </View>
+    );
 }
 
-// export default function App() {
-//   const [items, setItems] = useState<string[]>(["Maçã", "Banana", "Melancia"]);
-
-//   const addItem = (item: string) => {
-//     setItems((prev) => [...prev, item]);
-//   };
-
-//   return (
-//     <View style={styles.container}>
-//       <Text style={styles.title}>Lista de Compras</Text>
-//       <InputProduct onAdd={addItem} />
-//       <ShoppingList items={items} />
-//     </View>
-//   );
-// }
