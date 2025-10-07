@@ -3,86 +3,97 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#dcdcdc", // cinza claro
-    padding: 20,
+    backgroundColor: "#f9f9f9",
+    padding: 16,
   },
   title: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "bold",
     textAlign: "center",
-    marginVertical: 20,
-    color: "purple",
+    color: "#8e44ad",
+    marginVertical: 15,
   },
   input: {
-    height: 50,
-    borderColor: "#ccc",
     borderWidth: 1,
+    borderColor: "#ccc",
     borderRadius: 8,
     paddingHorizontal: 10,
-    marginBottom: 10,
-    backgroundColor: "#f0f0f0",
+    height: 45,
+    marginBottom: 8,
+    backgroundColor: "#fff",
   },
   button: {
-    backgroundColor: "purple",
-    borderRadius: 8,
+    backgroundColor: "#8e44ad",
     padding: 12,
+    borderRadius: 8,
     alignItems: "center",
-    marginBottom: 20,
+    marginBottom: 15,
   },
   buttonText: {
-    fontSize: 16,
     color: "#fff",
     fontWeight: "bold",
   },
-  listContainer: {
-    flex: 1,
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     backgroundColor: "#fff",
-    borderRadius: 10,
-    padding: 10,
-    elevation: 3,
+    paddingVertical: 10,
+    paddingHorizontal: 6,
+    marginBottom: 5,
+    borderRadius: 8,
+    elevation: 1,
   },
-  listHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 10,
-    alignItems: "center",
+  infoContainer: {
+    flex: 2,
   },
-  listHeaderText: {
-    flex: 1,
+  nome: {
     fontWeight: "bold",
-    fontSize: 16,
-    textAlign: "center",
-    color: "purple",
-  },
-  listItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: "#eee",
-  },
-  foodText: {
-    flex: 1,
-    fontSize: 16,
+    fontSize: 14,
     color: "#2c3e50",
   },
-  calText: {
-    flex: 1,
-    fontSize: 16,
-    textAlign: "center",
-    color: "#555",
+  produtor: {
+    color: "#7f8c8d",
+    fontSize: 12,
   },
-  footer: {
-    padding: 15,
+  quantidadeContainer: {
+    flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "purple",
-    borderRadius: 8,
-    marginTop: 10,
+    justifyContent: "center",
+    flex: 1,
   },
-  totalText: {
-    fontSize: 18,
+  quantidade: {
+    marginHorizontal: 8,
     fontWeight: "bold",
-    color: "#fff",
+  },
+  precoContainer: {
+    flex: 1,
+    alignItems: "flex-end",
+  },
+  preco: {
+    fontWeight: "bold",
+    color: "#27ae60",
+  },
+  resumo: {
+    borderTopWidth: 1,
+    borderTopColor: "#ddd",
+    marginTop: 10,
+    paddingTop: 10,
+  },
+  linhaResumo: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginVertical: 5,
+  },
+  textoResumo: {
+    color: "#7f8c8d",
+  },
+  totalLabel: {
+    fontWeight: "bold",
+    color: "#2c3e50",
+  },
+  totalValor: {
+    fontWeight: "bold",
+    color: "#27ae60",
   },
 });

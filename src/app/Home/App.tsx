@@ -1,102 +1,170 @@
-import React, { useState } from 'react';
-import { Alert, FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useState } from "react";
+import {
+  Alert,
+  FlatList,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { MaterialIcons } from "@expo/vector-icons";
 import { styles } from "./styles";
-import { MaterialIcons } from '@expo/vector-icons';
 
 interface Item {
   id: string;
-  food: string;
-  calories: number;
+  nome: string;
+  produtor: string;
+  valor: number;
+  quantidade: number;
 }
 
 export default function App() {
-  const [food, setFood] = useState('');
-  const [calories, setCalories] = useState('');
-  const [items, setItems] = useState<Item[]>([]);
+  const [nome, setNome] = useState("");
+  const [produtor, setProdutor] = useState("");
+  const [valor, setValor] = useState("");
+  const [quantidade, setQuantidade] = useState("");
+  const [itens, setItens] = useState<Item[]>([]);
 
-  function addItem() {
-    if (!food || !calories) {
-      Alert.alert("Erro", "Preencha os dois campos.");
+  const taxaEntrega = 5;
+
+  function adicionarItem() {
+    if (!nome || !produtor || !valor || !quantidade) {
+      Alert.alert("Erro", "Preencha todos os campos!");
       return;
     }
 
-    const cal = parseInt(calories);
-    if (isNaN(cal) || cal <= 0) {
-      Alert.alert("Erro", "Digite um valor válido de calorias.");
+    const precoNum = parseFloat(valor);
+    const qtdNum = parseInt(quantidade);
+
+    if (isNaN(precoNum) || isNaN(qtdNum) || precoNum <= 0 || qtdNum <= 0) {
+      Alert.alert("Erro", "Valores inválidos!");
       return;
     }
 
-    const newItem: Item = {
+    const novoItem: Item = {
       id: Date.now().toString(),
-      food,
-      calories: cal,
+      nome,
+      produtor,
+      valor: precoNum,
+      quantidade: qtdNum,
     };
 
-    setItems([...items, newItem]);
-    setFood('');
-    setCalories('');
+    setItens([...itens, novoItem]);
+    setNome("");
+    setProdutor("");
+    setValor("");
+    setQuantidade("");
   }
 
-  function removeItem(id: string) {
-    setItems(items.filter(item => item.id !== id));
+  function aumentar(id: string) {
+    setItens((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, quantidade: item.quantidade + 1 } : item
+      )
+    );
   }
 
-  function clearList() {
-    setItems([]);
+  function diminuir(id: string) {
+    setItens((prev) =>
+      prev.map((item) =>
+        item.id === id && item.quantidade > 1
+          ? { ...item, quantidade: item.quantidade - 1 }
+          : item
+      )
+    );
   }
 
-  const totalCalories = items.reduce((acc, item) => acc + item.calories, 0);
+  function removerItem(id: string) {
+    setItens((prev) => prev.filter((item) => item.id !== id));
+  }
+
+  const totalPedido =
+    itens.reduce((acc, item) => acc + item.valor * item.quantidade, 0) +
+    taxaEntrega;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Calorias</Text>
+      <Text style={styles.title}>Carrinho de Compras</Text>
 
+      {/* Campos de entrada */}
       <TextInput
         style={styles.input}
-        placeholder="Digite o alimento"
-        placeholderTextColor="#8B8682"
-        value={food}
-        onChangeText={setFood}
+        placeholder="Nome do produto"
+        placeholderTextColor="#999"
+        value={nome}
+        onChangeText={setNome}
       />
       <TextInput
         style={styles.input}
-        placeholder="Digite as calorias"
-        placeholderTextColor="#8B8682"
-        value={calories}
-        onChangeText={setCalories}
+        placeholder="Nome do produtor"
+        placeholderTextColor="#999"
+        value={produtor}
+        onChangeText={setProdutor}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Valor (R$)"
+        placeholderTextColor="#999"
         keyboardType="numeric"
+        value={valor}
+        onChangeText={setValor}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Quantidade"
+        placeholderTextColor="#999"
+        keyboardType="numeric"
+        value={quantidade}
+        onChangeText={setQuantidade}
       />
 
-      <TouchableOpacity style={styles.button} onPress={addItem}>
-        <Text style={styles.buttonText}>Adicionar</Text>
+      <TouchableOpacity style={styles.button} onPress={adicionarItem}>
+        <Text style={styles.buttonText}>Adicionar ao carrinho</Text>
       </TouchableOpacity>
 
-      <View style={styles.listContainer}>
-        <View style={styles.listHeader}>
-          <Text style={styles.listHeaderText}>Item</Text>
-          <Text style={styles.listHeaderText}>Calorias</Text>
-          <TouchableOpacity onPress={clearList}>
-            <MaterialIcons name="delete" size={24} color="purple" />
-          </TouchableOpacity>
-        </View>
+      {/* Lista de produtos */}
+      <FlatList
+        data={itens}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <View style={styles.infoContainer}>
+              <Text style={styles.nome}>{item.nome}</Text>
+              <Text style={styles.produtor}>{item.produtor}</Text>
+            </View>
 
-        <FlatList
-          data={items}
-          keyExtractor={item => item.id}
-          renderItem={({ item }) => (
-            <View style={styles.listItem}>
-              <Text style={styles.foodText}>{item.food}</Text>
-              <Text style={styles.calText}>{item.calories} kcal</Text>
-              <TouchableOpacity onPress={() => removeItem(item.id)}>
-                <MaterialIcons name="delete" size={24} color="red" />
+            <View style={styles.quantidadeContainer}>
+              <TouchableOpacity onPress={() => diminuir(item.id)}>
+                <MaterialIcons name="remove-circle" size={24} color="#9b59b6" />
+              </TouchableOpacity>
+              <Text style={styles.quantidade}>{item.quantidade}</Text>
+              <TouchableOpacity onPress={() => aumentar(item.id)}>
+                <MaterialIcons name="add-circle" size={24} color="#2ecc71" />
               </TouchableOpacity>
             </View>
-          )}
-        />
-      </View>
 
-      <View style={styles.footer}>
-        <Text style={styles.totalText}>{totalCalories} kcal</Text>
+            <View style={styles.precoContainer}>
+              <Text style={styles.preco}>
+                R${(item.valor * item.quantidade).toFixed(2)}
+              </Text>
+              <TouchableOpacity onPress={() => removerItem(item.id)}>
+                <MaterialIcons name="delete" size={22} color="#e74c3c" />
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
+      />
+
+      {/* Resumo final */}
+      <View style={styles.resumo}>
+        <View style={styles.linhaResumo}>
+          <Text style={styles.textoResumo}>Taxa de entrega (45 - 60 min)</Text>
+          <Text style={styles.textoResumo}>R${taxaEntrega.toFixed(2)}</Text>
+        </View>
+        <View style={styles.linhaResumo}>
+          <Text style={styles.totalLabel}>Total do pedido</Text>
+          <Text style={styles.totalValor}>R${totalPedido.toFixed(2)}</Text>
+        </View>
       </View>
     </View>
   );
