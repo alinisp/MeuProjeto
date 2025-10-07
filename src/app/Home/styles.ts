@@ -7,11 +7,12 @@ export const styles = StyleSheet.create({
     padding: 16,
   },
   title: {
-    fontSize: 22,
+    fontSize: 25,
     fontWeight: "bold",
     textAlign: "center",
     color: "#8e44ad",
     marginVertical: 15,
+    marginTop: 35,
   },
   input: {
     borderWidth: 1,
@@ -91,6 +92,7 @@ export const styles = StyleSheet.create({
   totalLabel: {
     fontWeight: "bold",
     color: "#2c3e50",
+    marginBottom: 20,
   },
   totalValor: {
     fontWeight: "bold",
